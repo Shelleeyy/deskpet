@@ -1,16 +1,25 @@
 import serial
 import google.generativeai as genai
 import time
-
+from dotenv import load_dotenv
+from elevenlabs.client import ElevenLabs
+from elevenlabs.play import play
+import os
 # --- CONFIGURATION ---
 GOOGLE_API_KEY = "AIzaSyCocE4ukcdWErnrFpduttXhs_zkj730rAc"
+
 
 SERIAL_PORT = 'COM3' 
 BAUD_RATE = 9600
 
+
+
 # Setup Gemini
 genai.configure(api_key=GOOGLE_API_KEY)
 model = genai.GenerativeModel('gemini-1.5-flash')
+
+
+
 
 def get_happy_response():
     prompt = "You are a tiny, helpful desk pet. Someone just touched your screen. Give a 1-sentence, very short, cute, happy reaction."
@@ -31,7 +40,7 @@ def get_mad_response():
 
 try:
     ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=1)
-    #wait for connection
+    #wait for connection    
     time.sleep(2) 
     print(f"connected to {SERIAL_PORT}")
 except:
